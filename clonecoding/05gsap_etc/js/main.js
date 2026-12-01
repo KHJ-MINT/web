@@ -279,7 +279,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
     //selector에 맞는 텍스트 요소를 모두 찾음.
     document.querySelectorAll(selector).forEach((textEl) => {
       //textEl 요소 안의 텍스트를 가져와 앞뒤 공백을 제거한뒤에 공백 기준으로 나누어 배열로 만드는 코드
-      const words = textEl.textContent.trim().split(/\s+/);
+      const words = textEl.textContent.trim().split(/\s+/); // 정규표현식 /\s+/은 띄어쓰기나 탭 문자를 기준으로 동일하게 문자열을 나눔.
       textEl.innerHTML = words.map((word) => `<span class="${wordClass}">${word}</span>`).join(' ');
     });
   }
@@ -288,7 +288,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
   document.querySelectorAll('.feature_card h3 strong').forEach((titEl) => {
     const lines = titEl.querySelectorAll('.title_line');
     lines.forEach((line) => {
-      const words = line.textContent.trim().split(/\s+/);
+      const words = line.textContent.trim().split(/\s+/); // 정규표현식 /\s+/은 띄어쓰기나 탭 문자를 기준으로 동일하게 문자열을 나눔.
       line.innerHTML = words.map((word) => `<span class="word">${word}</span>`).join(' ');
     });
   });
@@ -315,7 +315,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
     y: 18,
     opacity: 0,
     ease: 'power2.out',
-    stagger: 0.035,
+    stagger: 0.035, //애니메이션이 시작되는 시간 간격 설정.
     duration: 0.7,
     scrollTrigger: {
       trigger: '.feature_list',
@@ -343,8 +343,8 @@ document.addEventListener("DOMContentLoaded", (event) => {
       glass.style.background = `
       radial-gradient(
         circle at ${x}px ${y}px,
-        rgba(240,222,68, 0.2),
-        rgba(196,196,68, 0) 30%
+        rgba(255,255,255, 0.3),
+        rgba(240, 171, 252, 0) 30%
       )
     `;
     });

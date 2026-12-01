@@ -419,7 +419,7 @@ nav {
 /* 카드 안쪽 내용만 따로 기울이기 위해 만든 3d 레이어 */
 .tit_layer {
   transform-style: preserve-3d;
-  transition: transform 0.15s linear;
+  transition: transform 0.3s linear;
   display: flex;
   flex-direction: column;
   width: 100%;
