@@ -258,4 +258,129 @@ document.addEventListener("DOMContentLoaded", (event) => {
   //페이지에 있는 maquee들을 실제로 실행.
   maquee();
 
+  //프로젝트 카드가 화면에 들어오면 아래에서 위로 나타나는 효과
+  gsap.to('.feature_card', {
+    y: 0,
+    opacity: 1,
+    ease: 'pawer2.out',
+    stagger: 0.22,
+    scrollTrigger: {
+      trigger: '.feature_list',
+      start: 'top 55%',
+      // - onEnter, onLeave, onEnterBack, and onLeaveBack
+      //내려갈때 재생, 위로 벗어나면 다시 되감기
+      toggleActions: "play reverse play reverse",
+    }
+  });
+
+  //문장을 단어 단위의 span으로 쪼개는 함수
+  //그래야 단어마다 시간차 애니메이션을 줄 수 있음.
+  function splitWords(selector, wordClass) {
+    //selector에 맞는 텍스트 요소를 모두 찾음.
+    document.querySelectorAll(selector).forEach((textEl) => {
+      //textEl 요소 안의 텍스트를 가져와 앞뒤 공백을 제거한뒤에 공백 기준으로 나누어 배열로 만드는 코드
+      const words = textEl.textContent.trim().split(/\s+/);
+      textEl.innerHTML = words.map((word) => `<span class="${wordClass}">${word}</span>`).join(' ');
+    });
+  }
+
+  //카드 제목의 strong 영역을 하나씩 처리함.
+  document.querySelectorAll('.feature_card h3 strong').forEach((titEl) => {
+    const lines = titEl.querySelectorAll('.title_line');
+    lines.forEach((line) => {
+      const words = line.textContent.trim().split(/\s+/);
+      line.innerHTML = words.map((word) => `<span class="word">${word}</span>`).join(' ');
+    });
+  });
+
+  //설명 문장도 motion_word 단어 span으로 나눔.
+  splitWords('.mtauto p.motion_phrase', 'motion_word');
+
+  //카드의 큰 제목은 단어가 하나씩 차례로 나타남.
+  gsap.from('.feature_card .word', {
+    y: 22,
+    opacity: 0,
+    ease: 'power2.out',
+    stagger: 0.08,
+    duration: 0.8,
+    scrollTrigger: {
+      trigger: '.feature_list',
+      start: 'top 55%',
+      toggleActions: "play reverse play reverse",
+    }
+  });
+
+  //카드의 설명 문장도 단어 단위로 살짝 늦게 따라오게 나타남.
+  gsap.from('.feature_card .motion_word', {
+    y: 18,
+    opacity: 0,
+    ease: 'power2.out',
+    stagger: 0.035,
+    duration: 0.7,
+    scrollTrigger: {
+      trigger: '.feature_list',
+      start: 'top 55%',
+      toggleActions: "play reverse play reverse",
+    }
+  });
+
+  //카드 위에 마우스를 올리면 빛이 따라다니는 것처럼 보이는 레이어를 만듦.
+  document.querySelectorAll('.feature_card').forEach((card) => {
+    const glass = document.createElement('div');
+    glass.className = 'glass_reflect';
+    card.appendChild(glass);
+
+    //카드 위에서 마우스가 움직일 때마다 빛 위치를 바꿈.
+    card.addEventListener('mousemove', (e) => {
+      //카드의 화면 위치와 크기를 가져옴.
+      const rect = card.getBoundingClientRect();
+
+      //마우스 x 좌표, y 좌표를 카드 안쪽 기준으로 바꿈.
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      // 마우스 위치를 중심으로 노란 빛이 퍼지는 배경을 만든다.
+      glass.style.background = `
+      radial-gradient(
+        circle at ${x}px ${y}px,
+        rgba(240,222,68, 0.2),
+        rgba(196,196,68, 0) 30%
+      )
+    `;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      glass.style.background = 'transparent';
+    });
+  });
+
+  //카드 안쪽 레이어를 마우스 위치에 맞춰 살짝 기울임.
+  //rotateX, rotateY 값만 바꿈.
+  document.querySelectorAll('.tit_card').forEach((card) => {
+    const layer = card.querySelector('.tit_layer');
+
+    //레이어가 없으면 이 카드는 건너뜀.
+    if (!layer) return;
+
+    //카드 위에서 마우스를 움직일 때 기울기 값을 계산함.
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+
+      //카드 안에서 마우스가 가로로 몇 퍼센트 위치인지 계산.
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+
+      //위아래 위치를 rotateX,Y 각도로 바꿈.
+      const rx = (px - 0.5) * -15;
+      const ry = (py - 0.5) * 22;
+
+      //계산한 각도를 안쪽 레이어 transform에 적용
+      layer.style.transform = `translateZ(0) rotateX(${rx}deg) rotateY(${ry}deg)`;
+
+      card.addEventListener('mouseleave', () => {
+        layer.style.transform = `translateZ(0) rotateX(0deg) rotateY(0deg)`;
+      });
+    });
+  });
+
 }); //end
