@@ -386,3 +386,134 @@ nav {
   display: inline-block;
   position: relative;
 }
+
+.feature_list {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.feature_card {
+  flex: 1 1 calc((100% - 32px) / 3);
+  min-width: 0;
+  min-height: 520px;
+  border-radius: var(--round);
+  padding: 72px 60px;
+  overflow: hidden;
+  background: linear-gradient(132deg,
+      color-mix(in oklch, #67e8f9 86%, white) 0%,
+      #67e8f9 24%,
+      color-mix(in oklch, #67e8f9 48%, #f0abfc) 48%,
+      #f0abfc 72%,
+      color-mix(in oklch, #f0abfc 70%, black) 100%);
+  perspective: 800px;
+  will-change: transform;
+  transform: translateY(24px);
+  height: auto;
+  display: flex;
+  /* opacity: 0; */
+}
+
+/* 카드 안쪽 내용만 따로 기울이기 위해 만든 3d 레이어 */
+.tit_layer {
+  transform-style: preserve-3d;
+  transition: transform 0.15s linear;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.tit_layer>* {
+  transform: translateZ(30px);
+}
+
+.feature_card h3 {
+  margin: clamp(42px, 5vw, 56px) 0 0;
+  font-size: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 0;
+  gap: 8px;
+  font-weight: 300;
+}
+
+.feature_card h3 strong {
+  font-size: clamp(1.9rem, 2.6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.55px;
+  font-weight: 600;
+  min-height: 3.06em;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  max-width: 12ch;
+  /* ch 단위 : 현재 적용된 폰트의 숫자 0의 너비를 기준으로 하는 상대 단위 */
+}
+
+.feature_card h3>span {
+  color: var(--accent);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.feature_card h3 strong .word {
+  color: #fff;
+  font-size: inherit;
+  font-weight: inherit;
+  text-transform: none;
+}
+
+.project_kicker {
+  display: inline-flex;
+  width: fit-content;
+  margin-bottom: 4px;
+  padding: 7px 12px;
+  border: 1px solid rgba(242, 208, 70, 0.35);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.project_body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mtauto {
+  margin-top: auto;
+  padding-top: clamp(32px, 4vw, 48px);
+}
+
+.mtauto p {
+  margin: 0;
+  color: #fff;
+}
+
+.mtauto p.project_summary {
+  line-height: 1.35;
+  font-size: 0.9rem;
+  letter-spacing: 0.15px;
+  font-weight: 100;
+}
+
+.mtauto .summary_line {
+  display: block;
+}
+
+.mtauto p.motion_phrase {
+  margin-top: 6px;
+  line-height: 1.35;
+  max-width: 33ch;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.95rem;
+}
